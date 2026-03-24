@@ -65,7 +65,8 @@ class IngredientDatabase:
             json.JSONDecodeError: If the JSON is invalid
         """
         # ============================================================
-        # TODO: YOUR CODE HERE
+        with open(json_path,"r",encoding = "utf-8") as f:
+            data = json.load(f)
         # ============================================================
         # 1. Store the json_path as an instance variable
         # 2. Load the JSON file and parse it
@@ -78,9 +79,8 @@ class IngredientDatabase:
         # - Remember to close the file (or use a 'with' statement)
         #
         # Delete the lines below and write your implementation:
-        self._ingredients: dict = {}
-        self._categories: dict = {}
-        self._not_implemented = True
+        self._ingredients: dict = data["ingredients"]
+        self._categories: dict = data["categories"]
         # ============================================================
 
     def lookup(self, ingredient_name: str) -> Optional[dict]:
@@ -99,14 +99,14 @@ class IngredientDatabase:
             {'category': 'harmful', 'health_score': 2, 'description': '...'}
         """
         # ============================================================
-        # TODO: YOUR CODE HERE
+        ingredient_name = ingredient_name.lower()
         # ============================================================
         # 1. Convert ingredient_name to lowercase for case-insensitive lookup
         # 2. Use .get() to safely retrieve from self._ingredients
         # 3. Return the ingredient data dict, or None if not found
         #
         # Delete the line below and write your implementation:
-        return None
+        return self._ingredients.get(ingredient_name)
         # ============================================================
 
     def get_all_ingredients(self) -> list[str]:
@@ -126,7 +126,7 @@ class IngredientDatabase:
         # Return a sorted list of all keys in self._ingredients
         #
         # Delete the line below and write your implementation:
-        return []
+        return sorted(self._ingredients)
         # ============================================================
 
     def get_category_info(self, category: str) -> Optional[dict]:
@@ -146,7 +146,7 @@ class IngredientDatabase:
         # Use .get() to safely retrieve from self._categories
         #
         # Delete the line below and write your implementation:
-        return None
+        return self._categories.get(category)
         # ============================================================
 
     def __len__(self) -> int:

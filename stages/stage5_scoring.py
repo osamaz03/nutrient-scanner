@@ -47,7 +47,20 @@ def calculate_overall_score(ingredients: list[Ingredient]) -> float:
         6.0  # (10 + 2) / 2 = 6.0
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    if not ingredients:
+        return 5.0
+    
+    weighted_sum = 0.0
+    total_weights = 0.0
+
+    for ing in ingredients:
+        weight = 1.0 if ing.found_in_database else 0.5
+        weighted_sum += ing.health_score * weight
+        total_weights += weight
+
+    result = weighted_sum / total_weights
+    
+        
     # ============================================================
     # 1. Handle edge case: return 5.0 if ingredients list is empty
     # 2. Calculate weighted sum: score * weight for each ingredient
@@ -59,7 +72,7 @@ def calculate_overall_score(ingredients: list[Ingredient]) -> float:
     # - Be careful not to divide by zero
     #
     # Delete the line below and write your implementation:
-    return -1.0  # Indicates not implemented
+    return result # Indicates not implemented
     # ============================================================
 
 
@@ -86,12 +99,21 @@ def get_score_label(score: float) -> str:
         'Fair'
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    label = ""
+
+    if score >= 8:
+        label = "Excellent"
+    elif score >= 6:
+        label = "Good"
+    elif score >= 4:
+        label = "Fair"
+    else:
+        label = "Poor"
     # ============================================================
     # Use if/elif/else to return the appropriate label based on score
     #
     # Delete the line below and write your implementation:
-    return "Not Implemented"
+    return label
     # ============================================================
 
 
@@ -116,7 +138,11 @@ def count_by_category(ingredients: list[Ingredient]) -> dict[str, int]:
         {'healthy': 2, 'harmful': 1, 'moderate': 1}
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    counts = {}
+
+    for ing in ingredients:
+        category = ing.category
+        counts[category] = counts.get(category,0) + 1
     # ============================================================
     # 1. Create an empty dictionary for counts
     # 2. Loop through ingredients
@@ -127,7 +153,7 @@ def count_by_category(ingredients: list[Ingredient]) -> dict[str, int]:
     # - Or use counts[category] = counts.get(category, 0) + 1
     #
     # Delete the line below and write your implementation:
-    return {}
+    return counts
     # ============================================================
 
 
@@ -158,7 +184,25 @@ def generate_recommendations(ingredients: list[Ingredient]) -> list[str]:
         True
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    recommendations = []
+
+    harmful = [i.name for i in ingredients if i.category == "harmful"]
+    unknown = [i.name for i in ingredients if i.category == "unknown"]
+
+    if len(harmful) >= 3:
+        recommendations.append("Consider choosing a healthier alternative")
+    if harmful:
+        recommendations.append(f"Watch out for: {", ".join(harmful)}")
+    if unknown:
+        recommendations.append(f"Unknown ingredients detected: {", ".join(unknown)}")
+    
+    score = calculate_overall_score(ingredients)
+
+    if score >= 8:
+        recommendations.append("Great choice! This product has healthy ingredients")
+
+    if not recommendations:
+        recommendations.append("No specific concerns detected")
     # ============================================================
     # 1. Create an empty list for recommendations
     # 2. Find harmful ingredients: [i.name for i in ingredients if i.category == "harmful"]
@@ -168,7 +212,7 @@ def generate_recommendations(ingredients: list[Ingredient]) -> list[str]:
     # 6. If no recommendations, add a default message
     #
     # Delete the line below and write your implementation:
-    return ["Not implemented"]
+    return recommendations
     # ============================================================
 
 
@@ -195,7 +239,13 @@ def format_analysis_summary(ingredients: list[Ingredient]) -> str:
         '''
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    breakdown = count_by_category(ingredients)
+    healthy = breakdown.get("healthy",0)
+    moderate = breakdown.get("moderate",0)
+    harmful = breakdown.get("harmful",0)
+    score = round(calculate_overall_score(ingredients),2)
+    label = get_score_label(score)
+    string = f"=== Ingredient Analysis Summary ===\nTotal ingredients: {len(ingredients)}\nOverall health score: {score} ({label})\n\nBreakdown:\n- Healthy: {healthy}\n- Moderate: {moderate}\n- Harmful: {harmful}"
     # ============================================================
     # Use string formatting to create a nice summary.
     # You can use f-strings and '\n' for newlines.
@@ -206,7 +256,7 @@ def format_analysis_summary(ingredients: list[Ingredient]) -> str:
     # - Use count_by_category() for the breakdown
     #
     # Delete the line below and write your implementation:
-    return "Not implemented"
+    return string
     # ============================================================
 
 

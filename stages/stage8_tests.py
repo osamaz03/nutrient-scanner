@@ -36,7 +36,10 @@ class TestStage1Parsing:
     def test_basic_parsing(self):
         """Test basic comma-separated parsing."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = parse_ingredients("Water, Sugar, Salt")
+        excepted = ['water', 'sugar', 'salt']
+
+        assert result == excepted
         # ============================================================
         # Test that parse_ingredients("Water, Sugar, Salt") returns
         # ['water', 'sugar', 'salt']
@@ -44,51 +47,58 @@ class TestStage1Parsing:
         # Use: assert result == expected
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_whitespace_handling(self):
         """Test that extra whitespace is handled correctly."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = parse_ingredients("  Flour  ,  SUGAR,salt  ")
+        excepted = ['flour', 'sugar', 'salt']
+
+        assert result == excepted
         # ============================================================
         # Test that "  Flour  ,  SUGAR,salt  " returns ['flour', 'sugar', 'salt']
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_empty_string(self):
         """Test that empty string returns empty list."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = parse_ingredients("")
+        excepted = []
+
+        assert result == excepted
         # ============================================================
         # Test that parse_ingredients("") returns []
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_parenthetical_removal(self):
         """Test that parenthetical content is removed."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = parse_ingredients("Red 40 (for color), Sugar")
+        excepted = ['red 40', 'sugar']
+
+        assert result == excepted
         # ============================================================
         # Test that "Red 40 (for color), Sugar" returns ['red 40', 'sugar']
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_single_ingredient(self):
         """Test single ingredient without commas."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = parse_ingredients("Water")
+        excepted = ["water"]
+
+        assert result == excepted
         # ============================================================
         # Test that "Water" returns ['water']
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
 
@@ -98,7 +108,13 @@ class TestStage2Ingredient:
     def test_ingredient_creation_minimal(self):
         """Test creating an Ingredient with just the name."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        ingredient = Ingredient(name= "sugar")
+        
+        assert ingredient.name == "sugar"
+        assert ingredient.category == "unknown"
+        assert ingredient.health_score == 5
+        assert ingredient.description == "No information available"
+        assert ingredient.found_in_database == False
         # ============================================================
         # Create an Ingredient with only name="sugar"
         # Check that default values are set correctly:
@@ -107,25 +123,39 @@ class TestStage2Ingredient:
         # - found_in_database should be False
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_ingredient_creation_full(self):
         """Test creating an Ingredient with all fields."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        ingredient = Ingredient(
+            name="salt",
+            category="moderate",
+            health_score= 5,
+            description="just salt",
+            found_in_database=True
+        )
+
+        assert ingredient.name == "salt"
+        assert ingredient.category == "moderate"
+        assert ingredient.health_score == 5
+        assert ingredient.description == "just salt"
+        assert ingredient.found_in_database == True
         # ============================================================
         # Create an Ingredient with all fields specified
         # Verify each field has the expected value
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_create_unknown_ingredient(self):
         """Test the create_unknown_ingredient factory function."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = create_unknown_ingredient("mystery")
+        
+        assert result.name == "mystery"
+        assert result.category == "unknown"
+        assert result.found_in_database == False
         # ============================================================
         # Test that create_unknown_ingredient("mystery") returns
         # an Ingredient with:
@@ -134,7 +164,6 @@ class TestStage2Ingredient:
         # - found_in_database=False
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
 
@@ -150,18 +179,22 @@ class TestStage3Database:
     def test_database_loads(self, database):
         """Test that the database loads successfully."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert len(database) > 0
         # ============================================================
         # Check that len(database) > 0
         #
         # Delete the line below and write your test:
-        pass
+
         # ============================================================
 
     def test_lookup_existing_ingredient(self, database):
         """Test looking up an ingredient that exists."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = database.lookup("sugar")
+
+        assert result is not None
+        assert "category" in result
+        assert "health_score" in result
         # ============================================================
         # Look up "sugar" and verify:
         # - Result is not None
@@ -169,43 +202,40 @@ class TestStage3Database:
         # - Result has 'health_score' key
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_lookup_case_insensitive(self, database):
         """Test that lookup is case-insensitive."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert database.lookup("SUGAR") == database.lookup("sugar")
         # ============================================================
         # Verify that database.lookup("SUGAR") returns the same as
         # database.lookup("sugar")
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_lookup_nonexistent(self, database):
         """Test looking up an ingredient that doesn't exist."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert database.lookup("unicorn tears") is None
         # ============================================================
         # Verify that database.lookup("unicorn tears") returns None
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_contains_operator(self, database):
         """Test the 'in' operator with the database."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert "water" in database
+        assert "unicorn tears" not in database
         # ============================================================
         # Verify:
         # - "water" in database is True
         # - "unicorn tears" in database is False
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
 
@@ -225,59 +255,61 @@ class TestStage5Scoring:
     def test_calculate_score_empty_list(self):
         """Test score calculation with empty list returns 5.0."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert calculate_overall_score([]) == 5.0
         # ============================================================
         # Verify calculate_overall_score([]) returns 5.0
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_calculate_score_basic(self, sample_ingredients):
         """Test basic score calculation."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        ingredient_score = calculate_overall_score(sample_ingredients)
+        assert ingredient_score == 6.0
         # ============================================================
         # Calculate score for sample_ingredients
         # Expected: (10 + 2) / 2 = 6.0 (both have weight 1.0)
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
     def test_score_label_excellent(self):
         """Test that scores 8-10 return 'Excellent'."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert get_score_label(8.0) == "Excellent"
+        assert get_score_label(9.0) == "Excellent"
+        assert get_score_label(10.0) == "Excellent"
         # ============================================================
         # Test get_score_label(8.0), get_score_label(9.0), get_score_label(10.0)
         # all return "Excellent"
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_score_label_poor(self):
         """Test that scores 0-3.9 return 'Poor'."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        assert get_score_label(0.0) == "Poor"
+        assert get_score_label(2.0) == "Poor"
+        assert get_score_label(3.9) == "Poor"
         # ============================================================
         # Test get_score_label(0.0), get_score_label(2.0), get_score_label(3.9)
         # all return "Poor"
         #
         # Delete the lines below and write your test:
-        pass
         # ============================================================
 
     def test_count_by_category(self, sample_ingredients):
         """Test counting ingredients by category."""
         # ============================================================
-        # TODO: YOUR CODE HERE
+        result = count_by_category(sample_ingredients)
+
+        assert result == {'healthy': 1, 'harmful': 1}
         # ============================================================
         # Verify count_by_category returns {'healthy': 1, 'harmful': 1}
         #
         # Delete the line below and write your test:
-        pass
         # ============================================================
 
 

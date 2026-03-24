@@ -59,7 +59,11 @@ class Ingredient:
     """
 
     # ============================================================
-    # TODO: YOUR CODE HERE
+    name : str
+    category : str = "unknown"
+    health_score : int = 5
+    description : str = "No information available"
+    found_in_database : bool = False
     # ============================================================
     # Define the dataclass fields below.
     #
@@ -99,7 +103,7 @@ def create_unknown_ingredient(name: str) -> Ingredient:
         False
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    ingredient = Ingredient(name)
     # ============================================================
     # Create and return an Ingredient instance with:
     # - The given name
@@ -108,7 +112,7 @@ def create_unknown_ingredient(name: str) -> Ingredient:
     # This should be a single line once your Ingredient class is defined!
     #
     # Delete the line below and write your implementation:
-    return Ingredient()
+    return ingredient
     # ============================================================
 
 

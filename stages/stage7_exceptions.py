@@ -18,6 +18,7 @@ Learning Objectives:
 """
 
 from typing import Optional
+import time
 
 
 class NutrientScannerError(Exception):
@@ -37,7 +38,21 @@ class InvalidIngredientError(NutrientScannerError):
     """
 
     # ============================================================
-    # TODO: YOUR CODE HERE
+    def __init__(self,ingredient_name : str):
+        self.ingredient_name = ingredient_name
+
+        if ingredient_name.strip() == "":
+            reason = "empty or whitespace only"
+        elif ingredient_name.isdigit():
+            reason = "contains only numbers"
+        elif len(ingredient_name) > 100:
+            reason = "longer than 100 characters"
+        else:
+            reason = "Invalid ingredient name"
+
+        message = f"Invalid ingredient name: {ingredient_name} ({reason})"
+        super().__init__(message)
+        
     # ============================================================
     # Override __init__ to accept an ingredient_name parameter
     # and create a helpful error message.
@@ -54,7 +69,6 @@ class InvalidIngredientError(NutrientScannerError):
     # - Store the ingredient_name as an instance attribute for later access
     #
     # Delete the 'pass' and write your implementation:
-    pass
     # ============================================================
 
 
@@ -74,7 +88,16 @@ class APIError(NutrientScannerError):
     """
 
     # ============================================================
-    # TODO: YOUR CODE HERE
+    def __init__(self,message : str ,status_code: Optional[int] = None , original_error: Optional[Exception] = None):
+        self.message = message
+        self.status_code = status_code
+        self.original_error = original_error
+        error_message = f"API Error: {message}"
+
+        if status_code:
+            error_message +=f" (status_code: {status_code})"
+        super().__init__(error_message)
+
     # ============================================================
     # Create an __init__ that accepts:
     # - message: str - Description of what went wrong
@@ -88,7 +111,6 @@ class APIError(NutrientScannerError):
     #     APIError: API Error: Rate limit exceeded (status code: 429)
     #
     # Delete the 'pass' and write your implementation:
-    pass
     # ============================================================
 
 
@@ -134,7 +156,21 @@ def validate_ingredient_name(name: str) -> str:
         Raises InvalidIngredientError
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    name = name.strip()
+
+    if not name:
+        raise InvalidIngredientError(name)
+    
+    if name.isdigit():
+        raise InvalidIngredientError(name)
+    
+    if len(name) > 100:
+        raise InvalidIngredientError(name)
+    
+    if not any(c.isalpha for c in name):
+        raise InvalidIngredientError(name)
+    
+    
     # ============================================================
     # 1. Strip whitespace from the name
     # 2. Check each validation rule
@@ -148,7 +184,7 @@ def validate_ingredient_name(name: str) -> str:
     # - any(c.isalpha() for c in str) checks if there's at least one letter
     #
     # Delete the line below and write your implementation:
-    return name  # Not implemented - just returns input unchanged
+    return name.lower()  # Not implemented - just returns input unchanged
     # ============================================================
 
 
@@ -176,7 +212,16 @@ def safe_parse_ingredients(raw_text: str) -> tuple[list[str], list[str]]:
          "Invalid ingredient: '12345' - contains only numbers"]
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    valid_list = []
+    error_list = []
+    raw_text = raw_text.split(",")
+    
+    for i in raw_text:
+        try:
+            clean = validate_ingredient_name(i)
+            valid_list.append(clean)
+        except InvalidIngredientError as error:
+            error_list.append(str(error))
     # ============================================================
     # 1. Split raw_text by commas
     # 2. For each item, try to validate it using validate_ingredient_name()
@@ -190,7 +235,7 @@ def safe_parse_ingredients(raw_text: str) -> tuple[list[str], list[str]]:
     # - Use str(error) to get the error message
     #
     # Delete the lines below and write your implementation:
-    return ([], [])  # Not implemented
+    return (valid_list, error_list)  # Not implemented
     # ============================================================
 
 
@@ -214,7 +259,15 @@ def safe_api_call(func, *args, max_retries: int = 3, **kwargs):
         >>> result = safe_api_call(extract_text_from_image, image_bytes, max_retries=3)
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    error = None
+    for at in range(max_retries):
+        try:
+            return func(*args,**kwargs)
+        except Exception as e:
+            error = e
+            time.sleep(1)
+    raise APIError("API call failed", original_error=error)
+    
     # ============================================================
     # 1. Try to call the function up to max_retries times
     # 2. If successful, return the result
@@ -228,7 +281,7 @@ def safe_api_call(func, *args, max_retries: int = 3, **kwargs):
     # - Keep track of the last exception to include in APIError
     #
     # Delete the lines below and write your implementation:
-    return func(*args, **kwargs)  # No retry logic - just calls directly
+     # No retry logic - just calls directly
     # ============================================================
 
 

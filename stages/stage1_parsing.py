@@ -51,10 +51,20 @@ def parse_ingredients(raw_text: str) -> list[str]:
         []
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    ingredients = raw_text.split(",")
+    ingredients_list = []
+    for i in ingredients:
+        clean = i.split("(")[0].strip().lower()
+
+        if clean != "":
+            ingredients_list.append(clean)
+
+
+    
+
     # ============================================================
     # Delete the line below and write your implementation:
-    return ["__NOT_IMPLEMENTED__"]
+    return ingredients_list
     # ============================================================
 
 

@@ -49,7 +49,19 @@ def analyze_single_ingredient(name: str, database: IngredientDatabase) -> Ingred
         False
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    data = database.lookup(name)
+
+    if data:
+        ingredient = Ingredient(
+            name = name,
+            category = data["category"],
+            health_score = data["health_score"],
+            description= data["description"],
+            found_in_database=True
+        )
+    else:
+        ingredient = create_unknown_ingredient(name)
+
     # ============================================================
     # 1. Look up the ingredient in the database using database.lookup()
     # 2. If found, create an Ingredient with the database data
@@ -61,7 +73,7 @@ def analyze_single_ingredient(name: str, database: IngredientDatabase) -> Ingred
     # - Set found_in_database=True when found, False otherwise
     #
     # Delete the line below and write your implementation:
-    return Ingredient(name="__NOT_IMPLEMENTED__")
+    return ingredient
     # ============================================================
 
 
@@ -91,7 +103,10 @@ def analyze_ingredients(
         'unknown'
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    results = []
+
+    for name in ingredient_names:
+        results.append(analyze_single_ingredient(name,database))
     # ============================================================
     # Use a list comprehension or for loop to analyze each ingredient.
     #
@@ -105,7 +120,7 @@ def analyze_ingredients(
     #   return results
     #
     # Delete the line below and write your implementation:
-    return []
+    return results
     # ============================================================
 
 
@@ -134,12 +149,12 @@ def filter_by_category(
         'water'
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    results = [ing for ing in ingredients if ing.category == category]
     # ============================================================
     # Use a list comprehension to filter ingredients where ing.category == category
     #
     # Delete the line below and write your implementation:
-    return []
+    return results
     # ============================================================
 
 
@@ -170,7 +185,7 @@ def sort_by_health_score(
         'water'
     """
     # ============================================================
-    # TODO: YOUR CODE HERE
+    ing = sorted(ingredients, key= lambda x:x.health_score,reverse=not ascending)
     # ============================================================
     # Use the sorted() function with a key parameter
     #
@@ -180,7 +195,7 @@ def sort_by_health_score(
     # - 'ascending=True' means reverse=False
     #
     # Delete the line below and write your implementation:
-    return ingredients
+    return ing
     # ============================================================
 
 
